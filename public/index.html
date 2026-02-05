@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Company Email Discovery</title>
+    <link rel="stylesheet" href="/public/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Company Email Discovery Web Application</h1>
+      <section class="controls">
+        <div class="grid">
+          <label>Keyword <input id="keyword" placeholder="digital marketing agency" /></label>
+          <label>Country
+            <select id="country">
+              <option value="Germany">Germany</option>
+              <option value="United States">United States</option>
+              <option value="United Kingdom">United Kingdom</option>
+              <option value="India">India</option>
+            </select>
+          </label>
+          <label>City <input id="city" placeholder="Berlin" /></label>
+        </div>
+        <div class="scope-row">
+          <label><input type="radio" name="scope" value="google_only" checked /> Google Business Profiles ONLY</label>
+          <label><input type="radio" name="scope" value="internet_only" /> Internet only</label>
+          <label><input type="radio" name="scope" value="all" /> ALL sources</label>
+        </div>
+        <button id="startScan">Start Scan</button>
+      </section>
+
+      <section class="progress">
+        <h2>Live Progress</h2>
+        <div id="progressText">No active scan.</div>
+      </section>
+
+      <section class="actions">
+        <select id="history"></select>
+        <button id="loadSearch">Load Search</button>
+        <button id="exportXlsx">📤 Export Excel</button>
+        <button id="exportPdf">📤 Export PDF</button>
+        <button id="deleteSearch">🗑 Delete Search</button>
+      </section>
+
+      <section>
+        <table>
+          <thead>
+            <tr><th>Company Name</th><th>Website</th><th>Email</th><th>Country</th><th>City</th></tr>
+          </thead>
+          <tbody id="resultsBody"></tbody>
+        </table>
+        <div class="pagination">
+          <button id="prevPage">Prev</button>
+          <span id="pageState">1</span>
+          <button id="nextPage">Next</button>
+        </div>
+      </section>
+    </main>
+    <script src="/public/app.js"></script>
+  </body>
+</html>
